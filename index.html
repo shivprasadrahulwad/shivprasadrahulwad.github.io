@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chain Reaction — Privacy Policy & App Information</title>
+  <meta name="description" content="Official Privacy Policy, Data Safety Declarations, and Monetization Disclosures for Chain Reaction (com.sraoz.chain_reaction).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #070B12;
+      --bg-surface: #0E1626;
+      --bg-card: #152033;
+      --bg-card-hover: #1B2942;
+      --border-color: rgba(94, 234, 212, 0.16);
+      --border-highlight: rgba(94, 234, 212, 0.45);
+      --teal-primary: #5EEAD4;
+      --teal-glow: #14B8A6;
+      --amber-accent: #F59E0B;
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --text-subtle: #64748B;
+      --code-bg: #090E17;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Ambient background grid */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(94, 234, 212, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.06) 0%, transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 24px 80px 24px;
+    }
+
+    /* Header Nav */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0 40px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--teal-primary), var(--teal-glow));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--bg-deep);
+      font-weight: 800;
+      font-size: 22px;
+      box-shadow: 0 0 20px rgba(94, 234, 212, 0.4);
+    }
+
+    .brand-text h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--text-main);
+      text-transform: uppercase;
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--teal-primary);
+      text-transform: uppercase;
+    }
+
+    nav.nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav.nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    nav.nav-links a:hover {
+      color: var(--teal-primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 48px 0 36px 0;
+      text-align: left;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(94, 234, 212, 0.1);
+      border: 1px solid var(--border-highlight);
+      color: var(--teal-primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--teal-primary);
+      box-shadow: 0 0 8px var(--teal-primary);
+    }
+
+    .hero h2 {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      background: linear-gradient(to right, #FFFFFF, #CBD5E1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 760px;
+      margin-bottom: 32px;
+    }
+
+    /* Meta Cards Grid */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .meta-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .meta-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-highlight);
+    }
+
+    .meta-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-subtle);
+      margin-bottom: 6px;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      word-break: break-all;
+    }
+
+    /* Content Card */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      margin-bottom: 36px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card h3 .icon {
+      color: var(--teal-primary);
+    }
+
+    .card h4 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--teal-primary);
+      margin: 28px 0 12px 0;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .card ul, .card ol {
+      padding-left: 24px;
+      margin-bottom: 18px;
+      color: var(--text-muted);
+    }
+
+    .card li {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .card strong {
+      color: var(--text-main);
+    }
+
+    /* Code & Highlight blocks */
+    code, pre {
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    code {
+      background-color: var(--code-bg);
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--teal-primary);
+    }
+
+    .callout {
+      background: rgba(94, 234, 212, 0.05);
+      border-left: 4px solid var(--teal-primary);
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 20px 0;
+    }
+
+    .callout p {
+      margin: 0;
+      color: var(--text-main);
+      font-size: 14px;
+    }
+
+    /* Tables */
+    .table-container {
+      overflow-x: auto;
+      margin: 24px 0;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background-color: var(--bg-card);
+      color: var(--teal-primary);
+      font-weight: 700;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-color);
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: 0.8px;
+    }
+
+    td {
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--teal-primary);
+      color: var(--bg-deep);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: #2DD4BF;
+      transform: translateY(-1px);
+      box-shadow: 0 0 20px rgba(94, 234, 212, 0.4);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      border-color: var(--teal-primary);
+      box-shadow: none;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 36px 0 20px 0;
+      margin-top: 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-subtle);
+    }
+
+    footer a {
+      color: var(--teal-primary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 28px;
+      }
+      .card {
+        padding: 24px;
+      }
+      nav.nav-links {
+        display: none;
+      }
+      header {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <a href="#" class="brand">
+        <div class="brand-icon">⚛</div>
+        <div class="brand-text">
+          <h1>Chain Reaction</h1>
+          <p>Strategy Board Game</p>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#data-safety">Data Safety</a>
+        <a href="#monetization">AdMob & Ads</a>
+        <a href="#terms">Terms</a>
+        <a href="#support">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Hero / Title -->
+    <section class="hero">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Production Release v1.0.0
+      </div>
+      <h2>Privacy Policy & Legal Disclosures</h2>
+      <p>
+        Chain Reaction is a 100% offline-first, local multiplayer turn-based strategy game for 2 to 5 players on the same device. 
+        We are deeply committed to player privacy: we do not require account sign-ups, collect no personal identities, and run entirely on your device.
+      </p>
+
+      <!-- App Metadata Grid -->
+      <div class="meta-grid">
+        <div class="meta-card">
+          <div class="meta-label">Application Name</div>
+          <div class="meta-value">Chain Reaction</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Application / Package ID</div>
+          <div class="meta-value">com.sraoz.chain_reaction</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">AdMob Publisher ID</div>
+          <div class="meta-value">pub-4376542010795088</div>
+        </div>
+        <div class="meta-card">
+          <div class="meta-label">Target Audience</div>
+          <div class="meta-value">General Audience</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Privacy Policy -->
+    <section id="privacy" class="card">
+      <h3><span class="icon">🔒</span> Official Privacy Policy</h3>
+      <p><strong>Last Updated:</strong> November 2026</p>
+      <p>
+        This Privacy Policy explains how <strong>Chain Reaction</strong> ("we", "our", or "the app"), authored for package 
+        <code>com.sraoz.chain_reaction</code>, handles your data.
+      </p>
+
+      <div class="callout">
+        <p><strong>Core Privacy Guarantee:</strong> The game itself collects <strong>ZERO personal information</strong>. We require no login, no email, no phone number, no access to your address book, photos, or GPS location. All player names, custom palettes, statistics, and matches remain strictly on your local device.</p>
+      </div>
+
+      <h4>1. Personal Information Collected by the Game</h4>
+      <p>
+        <strong>None.</strong> We do not operate user registration servers, game databases, or cloud accounts. When you enter custom player names or play matches with friends on your phone, that data is stored in the app's local private sandbox via high-performance device storage. If you clear the app cache/storage or uninstall the game, this data is permanently erased.
+      </p>
+
+      <h4>2. Information Collected by Third-Party Ad Services (Google AdMob)</h4>
+      <p>
+        To support ongoing free development, Chain Reaction displays advertisements served by <strong>Google AdMob</strong> (Google Mobile Ads SDK). When requesting advertisements, the Google Mobile Ads SDK may automatically process certain technical signals in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color: var(--teal-primary);">Google's Privacy Policy</a>:
+      </p>
+      <ul>
+        <li><strong>Advertising ID (GAID):</strong> A resettable unique identifier provided by Google Play Services, used to serve ads and prevent fraud. Users can reset or delete this ID at any time in Android system settings.</li>
+        <li><strong>Device & Network Information:</strong> Device model, OS version, screen size, carrier, IP address (used strictly for coarse geographic region resolution, e.g., country or city-level language delivery), and network connection type.</li>
+        <li><strong>Ad Interaction Telemetry:</strong> Ad request success/failure metrics, impressions, and engagement to ensure proper payout and ad delivery quality.</li>
+      </ul>
+
+      <h4>3. Privacy Consent Framework (Google UMP)</h4>
+      <p>
+        Chain Reaction integrates the official <strong>Google User Messaging Platform (UMP) SDK</strong>. 
+        In regulatory regions including the European Economic Area (EEA), United Kingdom, and Switzerland under GDPR, as well as applicable US state privacy jurisdictions (such as CCPA/CPRA):
+      </p>
+      <ul>
+        <li>Users are presented with a consent form on their first app launch allowing them to consent to or decline personalized advertising.</li>
+        <li>If consent is denied or not granted, the app automatically delivers non-personalized advertisements or honors privacy-safe delivery modes.</li>
+        <li><strong>Consent Withdrawal:</strong> Players can inspect, modify, or revoke consent choices at any time from within the game by navigating to <code>Settings → Data & Privacy → Ad Privacy & Consent → MANAGE</code>.</li>
+      </ul>
+
+      <h4>4. Children's Privacy (COPPA & GDPR-K Compliance)</h4>
+      <p>
+        Chain Reaction is designed as a general-audience board game. It is not specifically directed at children under the age of 13 (or under 16 in certain EU jurisdictions). We do not knowingly collect personal information from children. If you are a parent or guardian and believe personal data has been inadvertently processed through Google Play Services, you may contact Google or developer support for immediate resolution.
+      </p>
+    </section>
+
+    <!-- SECTION 2: Google Play Data Safety Declarations -->
+    <section id="data-safety" class="card">
+      <h3><span class="icon">🛡️</span> Google Play Data Safety Disclosures</h3>
+      <p>
+        The table below details our official Google Play Console Data Safety questionnaire declarations for package <code>com.sraoz.chain_reaction</code>:
+      </p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Data Type</th>
+              <th>Collected?</th>
+              <th>Shared?</th>
+              <th>Purpose</th>
+              <th>Requirement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Device or other IDs</strong> (GAID)</td>
+              <td>Yes (by Google SDK)</td>
+              <td>Yes (Google)</td>
+              <td>Advertising & Fraud Prevention</td>
+              <td>Required for Ad Serving</td>
+            </tr>
+            <tr>
+              <td><strong>Approximate Location</strong> (IP-based)</td>
+              <td>Yes (by Google SDK)</td>
+              <td>Yes (Google)</td>
+              <td>Advertising & Regional Compliance</td>
+              <td>Required for Ad Serving</td>
+            </tr>
+            <tr>
+              <td><strong>App Performance & Diagnostics</strong></td>
+              <td>Yes (by Google SDK)</td>
+              <td>Yes (Google)</td>
+              <td>Ad Performance & Crash Diagnostics</td>
+              <td>Optional / Diagnostics</td>
+            </tr>
+            <tr>
+              <td><strong>Personal Information</strong> (Name, Email, Contacts)</td>
+              <td><strong>NO</strong></td>
+              <td><strong>NO</strong></td>
+              <td>Not Collected</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>Financial & Payment Info</strong></td>
+              <td><strong>NO</strong></td>
+              <td><strong>NO</strong></td>
+              <td>Not Collected</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>Precise GPS Location</strong></td>
+              <td><strong>NO</strong></td>
+              <td><strong>NO</strong></td>
+              <td>Not Collected</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="font-size: 14px;">
+        <em>Note on Data Encryption:</em> All transmission between your device and Google's advertising endpoints occurs over secure TLS 1.3 / HTTPS encryption.
+      </p>
+    </section>
+
+    <!-- SECTION 3: Monetization & Ad Placement Policy -->
+    <section id="monetization" class="card">
+      <h3><span class="icon">⚡</span> Ad Placement & Ethical Monetization</h3>
+      <p>
+        Chain Reaction adheres to strict human-centric UX guidelines to ensure advertisements never compromise the integrity of local competitive matches:
+      </p>
+      <ul>
+        <li><strong>Zero In-Game Interruptions:</strong> Ads are strictly prohibited while a match is ongoing. No interstitials or popups ever trigger during player turns, atom placements, or cascading chain reactions.</li>
+        <li><strong>Natural Break Placement:</strong> Full-screen interstitials only occur after a match has completed and players decide to return to the home lobby, subject to an enforced cooldown period and frequency caps.</li>
+        <li><strong>Fail-Open Architecture:</strong> If you are traveling offline, on airplane mode, or have an ad blocker, the game immediately continues without freezing, spinning, or blocking gameplay.</li>
+        <li><strong>Authorized Digital Sellers (app-ads.txt):</strong> We maintain an authorized <code>app-ads.txt</code> record on this domain to combat ad fraud and protect brand safety.</li>
+      </ul>
+
+      <div style="margin-top: 20px;">
+        <a href="app-ads.txt" class="btn btn-secondary" target="_blank">View app-ads.txt Verification File</a>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Terms of Service & Disclaimers -->
+    <section id="terms" class="card">
+      <h3><span class="icon">📜</span> Terms of Service & Fair Use</h3>
+      <p>
+        By installing or using <strong>Chain Reaction</strong>, you agree to these terms:
+      </p>
+      <ol>
+        <li><strong>License:</strong> You are granted a personal, revocable, non-exclusive, non-transferable license to play Chain Reaction for personal recreational use.</li>
+        <li><strong>Intellectual Property:</strong> All vector artwork, atomic procedural shaders, UI systems, audio synthesizers, and codebase are copyright protected. Reverse engineering or unauthorized distribution is prohibited.</li>
+        <li><strong>Disclaimer of Warranties:</strong> The software is provided "as is" without warranty of any kind. The developers are not liable for any battery consumption or device wear resulting from gameplay.</li>
+      </ol>
+    </section>
+
+    <!-- SECTION 5: Support & Contact -->
+    <section id="support" class="card">
+      <h3><span class="icon">✉️</span> Developer Contact & Support</h3>
+      <p>
+        Have feedback, questions about data safety, or need assistance? Reach out to us directly:
+      </p>
+      <ul>
+        <li><strong>Developer:</strong> Shivprasad Rahulwad</li>
+        <li><strong>Public Portal:</strong> <a href="https://github.com/shivprasadrahulwad/chain_reaction_public" target="_blank" rel="noopener" style="color: var(--teal-primary);">github.com/shivprasadrahulwad/chain_reaction_public</a></li>
+        <li><strong>Google Play Developer Support:</strong> Contact via the "Developer Contact" link on our Google Play Store listing.</li>
+      </ul>
+      <div style="margin-top: 24px; display: flex; gap: 14px; flex-wrap: wrap;">
+        <a href="https://github.com/shivprasadrahulwad/chain_reaction_public" class="btn" target="_blank" rel="noopener">
+          View on GitHub
+        </a>
+        <a href="privacy.html" class="btn btn-secondary">
+          Direct Privacy Page
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-links">
+        <a href="#privacy">Privacy Policy</a>
+        <span>•</span>
+        <a href="#data-safety">Data Safety</a>
+        <span>•</span>
+        <a href="app-ads.txt">app-ads.txt</a>
+        <span>•</span>
+        <a href="https://github.com/shivprasadrahulwad/chain_reaction_public">GitHub Portal</a>
+      </div>
+      <p>&copy; 2026 Chain Reaction. All rights reserved. Package: <code>com.sraoz.chain_reaction</code>.</p>
+    </footer>
+  </div>
+</body>
+</html>
