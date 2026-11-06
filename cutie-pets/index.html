@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cutie Pets — Shimeji Screen Companion Pets for Android</title>
+  <meta name="description" content="Meet Amy, Coco, Mithu, and Golu — adorable screen companions that roam, sit, sleep, and play over your apps!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0D0F17;
+      --bg-surface: #141824;
+      --bg-card: #1C2233;
+      --border-color: rgba(244, 114, 182, 0.18);
+      --border-highlight: rgba(244, 114, 182, 0.45);
+      --pink-primary: #F472B6;
+      --pink-glow: #EC4899;
+      --purple-accent: #A855F7;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-subtle: #64748B;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      padding: 32px 20px 80px 20px;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(244, 114, 182, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.1) 0%, transparent 45%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 48px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--pink-primary), var(--purple-accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 24px;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .nav-link {
+      color: var(--pink-primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      text-decoration: underline;
+      color: var(--pink-glow);
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, var(--bg-surface), var(--bg-card));
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 50px 36px;
+      text-align: center;
+      margin-bottom: 36px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(244, 114, 182, 0.15);
+      color: var(--pink-primary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 40px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto 30px auto;
+    }
+
+    .pet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 30px 0;
+      text-align: left;
+    }
+
+    .pet-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .pet-emoji {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .pet-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .pet-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .features-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--pink-primary);
+      margin-bottom: 18px;
+    }
+
+    .support-box {
+      background: rgba(244, 114, 182, 0.08);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-top: 24px;
+    }
+
+    a {
+      color: var(--pink-primary);
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 13px;
+      color: var(--text-subtle);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <div class="container">
+    <header class="header-bar">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">🐾</div>
+        <div class="brand-title">Cutie Pets</div>
+      </a>
+      <nav class="nav-links">
+        <a href="privacy.html" class="nav-link">Privacy Policy</a>
+        <a href="terms.html" class="nav-link">Terms of Service</a>
+      </nav>
+    </header>
+
+    <div class="hero-card">
+      <span class="hero-badge">SHIMEJI SCREEN COMPANIONS</span>
+      <h1>Always by your side</h1>
+      <p class="hero-subtitle">
+        Cutie Pets brings adorable desktop companions to life on your Android screen. Watch them stroll, perch on screen edges, nap, and react over your daily apps!
+      </p>
+
+      <div class="pet-grid">
+        <div class="pet-card">
+          <div class="pet-emoji">🐱</div>
+          <div class="pet-name">Amy</div>
+          <div class="pet-desc">Curious tabby cat who loves climbing walls and naps.</div>
+        </div>
+        <div class="pet-card">
+          <div class="pet-emoji">🐶</div>
+          <div class="pet-name">Coco</div>
+          <div class="pet-desc">Energetic corgi puppy who barks happily and bounds around.</div>
+        </div>
+        <div class="pet-card">
+          <div class="pet-emoji">🦜</div>
+          <div class="pet-name">Mithu</div>
+          <div class="pet-desc">Playful parrot that perches on branches and takes flight.</div>
+        </div>
+        <div class="pet-card">
+          <div class="pet-emoji">🐧</div>
+          <div class="pet-name">Golu</div>
+          <div class="pet-desc">Charming baby penguin who slides on ice and dances.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-card">
+      <h2>App Support &amp; Inquiries</h2>
+      <p>
+        Need help with Cutie Pets, overlay permissions, battery optimization settings, or your Cutie Pets Plus subscription? We are here to help!
+      </p>
+
+      <div class="support-box">
+        <strong>Direct Developer Support:</strong>
+        <p style="margin-top: 6px; margin-bottom: 0;">
+          Email us anytime at: <a href="mailto:work.shivprasadrahulwad@gmail.com">work.shivprasadrahulwad@gmail.com</a>
+        </p>
+      </div>
+
+      <div style="margin-top: 24px;">
+        <p><strong>Legal &amp; Compliance Links:</strong></p>
+        <ul style="padding-left: 20px; color: var(--text-muted); margin-top: 8px;">
+          <li><a href="privacy.html">Privacy Policy &amp; Data Safety Disclosures</a></li>
+          <li><a href="terms.html">Terms of Service &amp; EULA</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      &copy; 2026 Cutie Pets (<code>com.sraoz.screenpets</code>). Developed by Shivprasad Rahulwad.
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Cutie Pets (com.sraoz.screenpets)</title>
+  <meta name="description" content="Official Privacy Policy and Data Safety Disclosures for Cutie Pets (com.sraoz.screenpets).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0D0F17;
+      --bg-surface: #141824;
+      --bg-card: #1C2233;
+      --border-color: rgba(244, 114, 182, 0.18);
+      --border-highlight: rgba(244, 114, 182, 0.45);
+      --pink-primary: #F472B6;
+      --pink-glow: #EC4899;
+      --purple-accent: #A855F7;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --text-subtle: #64748B;
+      --code-bg: #090B10;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding: 32px 20px 80px 20px;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(244, 114, 182, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.08) 0%, transparent 45%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 36px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--pink-primary), var(--purple-accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 22px;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .nav-link {
+      color: var(--pink-primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-link:hover {
+      text-decoration: underline;
+      color: var(--pink-glow);
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-card);
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+
+    .meta-line {
+      font-size: 14px;
+      color: var(--text-subtle);
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--pink-primary);
+      margin: 32px 0 14px 0;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    ul, ol {
+      padding-left: 24px;
+      margin-bottom: 18px;
+      color: var(--text-muted);
+    }
+
+    li {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    strong {
+      color: var(--text-main);
+    }
+
+    .badge-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      margin: 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .badge-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-tag {
+      background: rgba(244, 114, 182, 0.15);
+      color: var(--pink-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    code {
+      background-color: var(--code-bg);
+      color: var(--pink-primary);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    a {
+      color: var(--pink-primary);
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 13px;
+      color: var(--text-subtle);
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+  <div class="container">
+    <header class="header-bar">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">🐾</div>
+        <div class="brand-title">Cutie Pets</div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home / Support</a>
+        <a href="terms.html" class="nav-link">Terms of Service</a>
+      </nav>
+    </header>
+
+    <main class="card">
+      <h1>Privacy Policy</h1>
+      <div class="meta-line">
+        Application: <strong>Cutie Pets</strong> &nbsp;|&nbsp; 
+        Package Name: <code>com.sraoz.screenpets</code> &nbsp;|&nbsp; 
+        Last Updated: November 6, 2026
+      </div>
+
+      <div class="badge-box">
+        <div class="badge-item">
+          <span class="badge-tag">SUMMARY</span>
+          <span>Cutie Pets does <strong>not collect, sell, or monetize any personal information</strong>. All pet memory and interactions remain 100% on your device.</span>
+        </div>
+      </div>
+
+      <h2>1. Overview</h2>
+      <p>
+        <strong>Cutie Pets</strong> ("we", "us", or "our"), published under package identifier <code>com.sraoz.screenpets</code>, provides interactive desktop/screen companion pets (Shimeji-style overlay characters) for Android devices.
+      </p>
+      <p>
+        We believe your privacy is fundamental. This Privacy Policy details what information is processed when you use Cutie Pets, the device permissions utilized, and how purchase interactions are safely handled through Google Play.
+      </p>
+
+      <h2>2. Information We Do NOT Collect</h2>
+      <p>We do not collect, store, or transmit any sensitive personal data, including:</p>
+      <ul>
+        <li><strong>No Account Information:</strong> No account creation, login, name, email address, or phone number is required to use Cutie Pets.</li>
+        <li><strong>No Location Data:</strong> We do not access or collect GPS, network location, or geographic coordinates.</li>
+        <li><strong>No Personal Files or Media:</strong> We do not access your photos, media, camera, microphone, or storage files.</li>
+        <li><strong>No Screen Recording:</strong> While the pet overlay draws on top of your screen, the application has no access to screen contents, keystrokes, passwords, or other apps' private data.</li>
+      </ul>
+
+      <h2>3. Information Processed for Purchases & Subscriptions</h2>
+      <p>
+        Cutie Pets offers optional subscription plans (Cutie Pets Plus) to unlock all companions and future updates. All purchases are handled securely through trusted third-party billing providers:
+      </p>
+      <ul>
+        <li>
+          <strong>Google Play Billing:</strong> Financial transactions, credit card data, and billing details are processed exclusively by Google Play. We never receive or store your payment card numbers.
+        </li>
+        <li>
+          <strong>RevenueCat:</strong> We use RevenueCat (RevenueCat, Inc.) to validate purchase receipts and verify your subscription status. RevenueCat receives an anonymous app user identifier, product IDs (e.g. monthly/annual subscription plans), and purchase timestamps. For more details, review the <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat Privacy Policy</a>.
+        </li>
+      </ul>
+
+      <h2>4. Android Permissions & Justifications</h2>
+      <p>Cutie Pets requests only the minimum set of permissions necessary to deliver its core screen companion functionality:</p>
+      <ul>
+        <li>
+          <code>android.permission.SYSTEM_ALERT_WINDOW</code> (Display Over Other Apps):
+          <br>
+          <em>Required:</em> Allows your chosen pet (Amy, Coco, Mithu, Golu) to roam, sit, climb, and react over other application windows.
+        </li>
+        <li>
+          <code>android.permission.FOREGROUND_SERVICE</code> &amp; <code>FOREGROUND_SERVICE_SPECIAL_USE</code>:
+          <br>
+          <em>Required:</em> Keeps the lightweight pet animation loop running smoothly in the background without being killed by the Android system while you switch between apps.
+        </li>
+        <li>
+          <code>android.permission.POST_NOTIFICATIONS</code>:
+          <br>
+          <em>Required:</em> Displays an ongoing service notification showing the pet's current status and providing quick-action buttons (Call Pet, Rest, Stop) so you retain full control over the overlay at all times.
+        </li>
+        <li>
+          <code>android.permission.RECEIVE_BOOT_COMPLETED</code>:
+          <br>
+          <em>Optional:</em> Allows Cutie Pets to automatically restore your active pet after your phone restarts, if enabled in settings.
+        </li>
+        <li>
+          <code>com.android.vending.BILLING</code> &amp; <code>INTERNET</code>:
+          <br>
+          <em>Required:</em> Enables communicating securely with Google Play and RevenueCat to verify subscription validity and restore purchases.
+        </li>
+      </ul>
+
+      <h2>5. Local Data Storage</h2>
+      <p>
+        Your chosen companion, interaction counters, sleep cycles, and custom behavior settings are saved locally on your device using Android's native <code>SharedPreferences</code>. This data never leaves your device and is permanently deleted when you uninstall the app or clear app data in system settings.
+      </p>
+
+      <h2>6. Third-Party Services</h2>
+      <p>The app integrates with the following third-party services:</p>
+      <ul>
+        <li><strong>Google Play Services:</strong> Core billing and licensing verification. (<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>)</li>
+        <li><strong>RevenueCat:</strong> Subscription receipt validation and entitlement management. (<a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat Privacy Policy</a>)</li>
+      </ul>
+
+      <h2>7. Children's Privacy (COPPA Compliance)</h2>
+      <p>
+        Cutie Pets does not target children under the age of 13 and does not knowingly collect personal information from children. If you believe a child has provided us with personal data, please contact us immediately so we can take appropriate action.
+      </p>
+
+      <h2>8. Changes to This Privacy Policy</h2>
+      <p>
+        We may update our Privacy Policy periodically to reflect app updates or regulatory changes. Any modifications will be posted on this page with an updated "Last Updated" date.
+      </p>
+
+      <h2>9. Contact Us</h2>
+      <p>
+        If you have any questions or feedback regarding this Privacy Policy or the security of Cutie Pets, please reach out to us at:
+      </p>
+      <p>
+        <strong>Email:</strong> <a href="mailto:work.shivprasadrahulwad@gmail.com">work.shivprasadrahulwad@gmail.com</a><br>
+        <strong>Developer:</strong> Shivprasad Rahulwad<br>
+        <strong>Package:</strong> <code>com.sraoz.screenpets</code>
+      </p>
+    </main>
+
+    <footer>
+      &copy; 2026 Cutie Pets. All rights reserved.
+    </footer>
+  </div>
+</body>
+</html>
