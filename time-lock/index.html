@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TimeLock — Your Current Time Is Your PIN</title>
+  <meta name="description" content="TimeLock (com.sraoz.screenlock) is a minimalist, 100% offline dynamic time-based screen and app locker for Android.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07080A;
+      --surface: #0C0D0F;
+      --elevated: #111214;
+      --active: #1B1C1E;
+      --hairline: rgba(255, 255, 255, 0.06);
+      --hairline-strong: rgba(255, 255, 255, 0.12);
+      --specular: rgba(255, 255, 255, 0.08);
+      --text-primary: #F4F4F6;
+      --text-secondary: #9C9C9D;
+      --text-muted: #6A6B6C;
+      --coral: #FF6363;
+      --coral-bg: #1C1011;
+      --coral-border: rgba(255, 99, 99, 0.35);
+      --emerald: #59D499;
+      --emerald-bg: rgba(89, 212, 153, 0.10);
+      --emerald-border: rgba(89, 212, 153, 0.25);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(60% 45% at 50% -10%, rgba(255, 99, 99, 0.10) 0%, rgba(255, 99, 99, 0.025) 50%, transparent 100%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      margin-bottom: 52px;
+      background: linear-gradient(137deg, rgba(17, 18, 20, 0.80) 5%, rgba(12, 13, 15, 0.92) 75%);
+      border: 1px solid var(--hairline);
+      border-top-color: var(--specular);
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--text-primary);
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+      color: #FFFFFF;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+    }
+
+    .demo-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      padding: 16px 24px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-top-color: rgba(255, 255, 255, 0.14);
+      margin-bottom: 32px;
+    }
+
+    .demo-time {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .demo-arrow {
+      color: var(--text-muted);
+      font-size: 18px;
+    }
+
+    .demo-pin {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--coral);
+      background: var(--coral-bg);
+      border: 1px solid var(--coral-border);
+      padding: 6px 16px;
+      border-radius: 10px;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-light {
+      background: #E6E6E6;
+      color: #07080A;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+    }
+
+    .btn-light:hover {
+      background: #FFFFFF;
+    }
+
+    .btn-dark {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%), var(--elevated);
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-dark:hover {
+      border-color: rgba(255, 255, 255, 0.30);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-top-color: var(--specular);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .card h2 {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+
+    .meta-item {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .meta-value {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+
+    footer {
+      border-top: 1px solid var(--hairline);
+      padding-top: 28px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      nav { gap: 12px; }
+      nav a { font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+  <div class="container">
+    <header>
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 108 108" fill="none">
+            <circle cx="54" cy="54" r="34" stroke="rgba(255,255,255,0.16)" stroke-width="8"/>
+            <path d="M54 20 A34 34 0 1 1 24.5 71" stroke="#FF6363" stroke-width="8" stroke-linecap="round"/>
+            <path d="M54 36 V54.5 L67 62" stroke="#F4F4F6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="54" cy="54" r="5" fill="#FF6363"/>
+          </svg>
+        </span>
+        TimeLock
+      </a>
+      <nav>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="support.html">Support</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="pill"><span class="pill-dot"></span> 100% Offline &middot; Zero Network Access</div>
+      <h1>Your current time is always your PIN.</h1>
+      <p>
+        TimeLock turns your Android device's 24-hour clock into an ever-changing unlock code, paired with an optional per-app locker and salted recovery PIN.
+      </p>
+      <div class="demo-box" aria-label="Dynamic time PIN example">
+        <span class="demo-time" id="demoClock">17:27</span>
+        <span class="demo-arrow">&rarr;</span>
+        <span class="demo-pin" id="demoPin">1727</span>
+      </div>
+      <div class="cta-row">
+        <a href="privacy.html" class="btn btn-light">Privacy Policy &amp; Data Safety</a>
+        <a href="support.html" class="btn btn-dark">Setup &amp; Recovery Help</a>
+      </div>
+    </section>
+
+    <section class="meta-strip">
+      <div class="meta-item">
+        <div class="meta-label">Application</div>
+        <div class="meta-value">TimeLock</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Package ID</div>
+        <div class="meta-value">com.sraoz.screenlock</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Network Access</div>
+        <div class="meta-value">None (Offline)</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Support Email</div>
+        <div class="meta-value">work.shivprasadrahulwad@gmail.com</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>5 Dynamic Time Formats</h2>
+        <p>Choose between 4-digit (HHmm or reversed), 6-digit (time + day), or 8-digit (month + day + time) codes with automatic 1-minute rollover grace.</p>
+      </div>
+      <div class="card">
+        <h2>Per-App Locker</h2>
+        <p>Protect individual apps on your device with configurable relock delays (screen off, 1 min, 5 min, or 30 min) and optional biometric unlock.</p>
+      </div>
+      <div class="card">
+        <h2>Hashed Recovery &amp; Tamper Guard</h2>
+        <p>Your fallback recovery PIN is salted and hashed with PBKDF2-HMAC-SHA256, stored solely in local private DataStore excluded from cloud backups.</p>
+      </div>
+      <div class="card">
+        <h2>Strictly Private by Design</h2>
+        <p>TimeLock does not request the Android INTERNET permission. Zero analytics, zero ads, zero telemetry, and zero third-party data sharing.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="support.html">Support &amp; FAQ</a>
+        <a href="mailto:work.shivprasadrahulwad@gmail.com">Contact Developer</a>
+      </div>
+      <div>&copy; 2026 TimeLock (<code>com.sraoz.screenlock</code>) &middot; Developed by Shivprasad Rahulwad.</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      function updateDemo() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        document.getElementById('demoClock').textContent = hh + ':' + mm;
+        document.getElementById('demoPin').textContent = hh + mm;
+      }
+      updateDemo();
+      setInterval(updateDemo, 10000);
+    })();
+  </script>
+</body>
+</html>
